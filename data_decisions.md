@@ -1,9 +1,32 @@
 # Data Decisions
 
+## Question
+After a director makes a film that finds an audience, is their next film usually rated lower, higher, or about the same?
+
 ## Scope
+- Source: IMDb non-commercial datasets (title.basics, title.ratings, title.crew, name.basics). Date downloaded: [fill in].
+- Movies only. Excluded: TV series, TV episodes, made-for-TV movies, and shorts.
+- Adult titles excluded.
+- Documentaries excluded (any film with "Documentary" in its genre list).
+- Release years included: 1990 through 2024 (IMDb provides release year only, not exact dates).
+- Films released after 2024 are excluded, because ratings for recent films are still settling.
+- Films released before 1990 are excluded, because the audience and rating patterns for older films differ from recent ones.
+- A director is included only if they have at least two qualifying films.
+- Films with more than one director count toward each of their directors.
 
 ## Definitions
+- **Qualifying film:** a movie that meets the scope rules above and has at least 500 votes on IMDb.
+- **Debut film:** a director's earliest qualifying film, by release year. It is the first film that found a notable audience (at least 500 votes), not necessarily the director's true first film.
+- **Rating change:** a director's second qualifying film's rating minus their debut's rating.
 
 ## Thresholds
+- Minimum votes: 500. Films below this are dropped because their ratings are less reliable.
+- Sensitivity check: results will be retested at 1,000 and 5,000 minimum votes to see whether conclusions change.
 
 ## Known limitations
+- Directors whose early work was very obscure may not have their true first film listed as their "debut."
+- Co-directed films occur once per director, so some films are counted more than once in overall averages.
+- Directors whose first film flopped may never have made a second one, so the sample leans toward directors who got another chance.
+- A high-rated debut is likely to be followed by a lower rating by chance alone (regression to the mean), so a drop does not by itself prove a decline. This will be addressed by also comparing film 2 to film 3.
+- IMDb ratings come from people who choose to vote and favor popular films.
+- This is observational data, so it can show patterns but not causes.
