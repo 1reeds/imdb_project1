@@ -30,3 +30,7 @@ After a director makes a film that finds an audience, is their next film usually
 - A high-rated debut is likely to be followed by a lower rating by chance alone (regression to the mean), so a drop does not by itself prove a decline. This will be addressed by also comparing film 2 to film 3.
 - IMDb ratings come from people who choose to vote and favor popular films.
 - This is observational data, so it can show patterns but not causes.
+## Data quality notes
+- Missing values in the IMDb raw tables are stored as the literal text `\N`, not as database NULLs. The BigQuery null marker did not apply during the load. In `raw_title_crew`, about 5.85 million of 13.05 million rows have `\N` in `directors`, and about 6.50 million have `\N` in `writers`.
+- Raw tables are kept exactly as loaded. The `\N` placeholders are converted to NULL in the cleaning step (using NULLIF).
+- Most of these missing values are expected, because the file covers every IMDb title type, not just movies. The missing-director rate among qualifying movies will be checked after joining to `title.basics`.
