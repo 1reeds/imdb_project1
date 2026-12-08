@@ -4,7 +4,7 @@
 After a director makes a film that finds an audience, is their next film usually rated lower, higher, or about the same?
 
 ## Scope
-- Source: IMDb non-commercial datasets (title.basics, title.ratings, title.crew, name.basics). Date downloaded: [fill in].
+- Source: IMDb non-commercial datasets (title.basics, title.ratings, title.crew, name.basics). Date downloaded: [December 8, 2026].
 - Movies only. Excluded: TV series, TV episodes, made-for-TV movies, and shorts.
 - Adult titles excluded.
 - Documentaries excluded (any film with "Documentary" in its genre list).
