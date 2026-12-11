@@ -13,6 +13,7 @@ After a director makes a film that finds an audience, is their next film usually
 - Films released before 1990 are excluded, because the audience and rating patterns for older films differ from recent ones.
 - A director is included only if they have at least two qualifying films.
 - Films with more than one director count toward each of their directors.
+- 'title.basics' was filtered to 'titleType = 'movie'' in Python ('scripts/convert_basics_to_parquet.py') before loading into BigQuery, because the full file was too large for the console upload. All other filters (adult titles, documentaries, release years, minimum voites) are applied in SQL.
 
 ## Definitions
 - **Qualifying film:** a movie that meets the scope rules above and has at least 500 votes on IMDb.
@@ -34,3 +35,4 @@ After a director makes a film that finds an audience, is their next film usually
 - Missing values in the IMDb raw tables are stored as the literal text `\N`, not as database NULLs. The BigQuery null marker did not apply during the load. In `raw_title_crew`, about 5.85 million of 13.05 million rows have `\N` in `directors`, and about 6.50 million have `\N` in `writers`.
 - Raw tables are kept exactly as loaded. The `\N` placeholders are converted to NULL in the cleaning step (using NULLIF).
 - Most of these missing values are expected, because the file covers every IMDb title type, not just movies. The missing-director rate among qualifying movies will be checked after joining to `title.basics`.
+- - `raw_title_basics_movies` was loaded from parquet, where the script converted `\N` to real NULLs. `raw_title_crew` still contains `\N` as literal text, so the cleaning step must handle the two tables differently.
