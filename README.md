@@ -31,7 +31,7 @@ In progress. Data cleaning is done; analysis and dashboard are next.
 | Movies | 763,036 |
 | Movies with a rating | 353,158 |
 | Movies with 500+ votes | 71,563 |
-| After adult, year and documentary rules | 46,580 |
+| After release year and non-documentary rules | 46,580 |
 | With a director listed | 46,552 |
 
 ## Repo guide
