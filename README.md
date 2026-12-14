@@ -40,4 +40,4 @@ In progress. Data cleaning is done; analysis and dashboard are next.
 - `scripts/`: Python script used to filter the movies file
 
 ## Notes
-Built as a learning project with help from Claude (AI assistant).
+Built as a learning project with help from Claude. All SQL was typed by me and I relied on AI for general teaching and to help with significant errors. 
