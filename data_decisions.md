@@ -36,3 +36,4 @@ After a director makes a film that finds an audience, is their next film usually
 - Raw tables are kept exactly as loaded. The `\N` placeholders are converted to NULL in the cleaning step (using NULLIF).
 - Most of these missing values are expected, because the file covers every IMDb title type, not just movies. The missing-director rate among qualifying movies will be checked after joining to `title.basics`.
 - - `raw_title_basics_movies` was loaded from parquet, where the script converted `\N` to real NULLs. `raw_title_crew` still contains `\N` as literal text, so the cleaning step must handle the two tables differently.
+- Among movies with 500+ votes, 47 have no director listed (`\N` in raw_title_crew). These are excluded because they can't be attributed to a director.
