@@ -121,3 +121,27 @@ SELECT COUNT(*) AS directors,
        COUNTIF(rating_change = 0) AS same,
        COUNTIF(rating_change > 0) AS rose
 FROM `da-learning-515114.imdb1.film2_vs_film3`;
+
+-- PART 6: same directors, both changes
+-- preview first: 20 rows, nothing saved
+SELECT a.director_id, 
+  a.rating_change AS change_1to2,
+  b.rating_change AS change_2to3,
+FROM  da-learning-515114.imdb1.film1_vs_film2 AS a
+  JOIN da-learning-515114.imdb1.film2_vs_film3 AS b
+  ON a.director_id = b.director_id
+LIMIT 30;
+
+-- summary: only directors who have both changes
+-- result: 4,607 directors; avg 1to2 -0.10, avg 2to3 -0.14; dropped 2,425 (1to2), 2,486 (2to3), 989 both
+SELECT
+COUNT(*) AS directors, 
+AVG(a.rating_change) AS avg_change_1to2,
+AVG(b.rating_change) AS avg_change_2to3,
+COUNTIF(a.rating_change < 0) AS dropped_1to2,
+COUNTIF(b.rating_change < 0) AS dropped_2to3,
+COUNTIF(a.rating_change < 0 AND b.rating_change < 0) AS dropped_both_times
+FROM `da-learning-515114`.imdb1.film1_vs_film2 AS a
+JOIN `da-learning-515114`.imdb1.film2_vs_film3 AS b
+  ON a.director_id = b.director_id;
+
